@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global reset */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #020617;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(34, 211, 238, 0.35);
+  color: white;
+}
+
+/* Custom glowing card effect */
+.glow-card {
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.12);
+}
+
+/* Cyber grid background */
+.cyber-grid {
+  background-color: #020617;
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.35);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.65);
+}
+
+/* Input autofill fix */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff;
+  -webkit-box-shadow: 0 0 0px 1000px #020617 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Button focus clean */
+button {
+  font-family: inherit;
+}
+
+/* Smooth anchor offset */
+section {
+  scroll-margin-top: 100px;
+}
+
+/* Loading glow animation */
+@keyframes cyberPulse {
+  0% {
+    box-shadow: 0 0 8px rgba(34, 211, 238, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 25px rgba(34, 211, 238, 0.7);
+  }
+
+  100% {
+    box-shadow: 0 0 8px rgba(34, 211, 238, 0.3);
+  }
+}
+
+.cyber-pulse {
+  animation: cyberPulse 2s infinite ease-in-out;
+}
+
+/* Text glow */
+.text-glow {
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.8);
+}
+
+/* Card hover */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 35px rgba(34, 211, 238, 0.2);
+}
+
+/* Mobile fixes */
+@media (max-width: 768px) {
+  .cyber-grid {
+    background-size: 28px 28px;
+  }
+
+  section {
+    scroll-margin-top: 80px;
+  }
+}
